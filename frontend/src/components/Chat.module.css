@@ -1,0 +1,247 @@
+.chatContainer {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+.messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding-bottom: 100px;
+    /* Space for input */
+}
+
+.message {
+    display: flex;
+    gap: var(--spacing-sm);
+    max-width: 80%;
+    animation: fadeIn 0.3s ease;
+}
+
+.userMessage {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.botMessage {
+    align-self: flex-start;
+}
+
+.avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    margin-top: 4px;
+    /* Align with text top */
+}
+
+.userMessage .avatar {
+    display: none;
+    /* Hide user avatar for cleaner look like Gemini */
+}
+
+.botMessage .avatar {
+    background-color: transparent;
+    color: #4da6ff;
+    /* Gemini Blue-ish */
+}
+
+.bubble {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 24px;
+    /* More rounded pill shape */
+    color: var(--color-text-main);
+    line-height: 1.6;
+    font-size: var(--font-size-md);
+    max-width: 100%;
+}
+
+.userMessage .bubble {
+    background-color: #282a2c;
+    /* Darker gray from screenshot */
+    color: #e3e3e3;
+    border-radius: 24px;
+    border-bottom-right-radius: 4px;
+}
+
+.botMessage .bubble {
+    background-color: transparent;
+    /* Transparent for bot */
+    padding-left: 0;
+    /* Align with text */
+    margin-top: -8px;
+    /* Slight adjustment to align with icon */
+}
+
+.inputArea {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: var(--spacing-md);
+    background: linear-gradient(to top, var(--color-background) 80%, transparent);
+}
+
+.inputWrapper {
+    background-color: #2a2a2a;
+    /* Lighter gray than surface */
+    border-radius: var(--border-radius-pill);
+    padding: var(--spacing-xs) var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    border: 1px solid transparent;
+    transition: border-color var(--transition-fast);
+}
+
+.inputWrapper:focus-within {
+    border-color: var(--color-text-secondary);
+}
+
+.input {
+    flex-grow: 1;
+    background: none;
+    border: none;
+    color: var(--color-text-main);
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-md);
+    outline: none;
+    resize: none;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.sendButton {
+    color: var(--color-text-secondary);
+    padding: var(--spacing-xs);
+    border-radius: 50%;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sendButton:hover:not(:disabled) {
+    color: var(--color-primary);
+    background-color: rgba(29, 185, 84, 0.1);
+}
+
+.sendButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.loadingIndicator {
+    display: flex;
+    gap: 4px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: transparent;
+    /* Transparent background */
+    border-radius: var(--border-radius-lg);
+    border-bottom-left-radius: 2px;
+    align-self: flex-start;
+    width: fit-content;
+    margin-left: 0;
+    /* Align with bot messages */
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: #4da6ff;
+    /* Gemini Blue-ish for visibility */
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+    }
+
+    40% {
+        transform: scale(1.0);
+    }
+}
+
+
+/* Markdown Styles within Bubble */
+.bubble p {
+    margin: 0 0 var(--spacing-sm) 0;
+}
+
+.bubble p:last-child {
+    margin-bottom: 0;
+}
+
+.bubble ul,
+.bubble ol {
+    margin: var(--spacing-sm) 0;
+    padding-left: var(--spacing-lg);
+}
+
+.bubble li {
+    margin-bottom: var(--spacing-xs);
+}
+
+.bubble a {
+    color: #1db954;
+    /* Spotify Green */
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.bubble a:hover {
+    text-decoration: underline;
+    color: #1ed760;
+    /* Lighter Green on hover */
+}
+
+.bubble code {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+}
+
+.bubble pre {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius-md);
+    overflow-x: auto;
+    margin: var(--spacing-sm) 0;
+}
+
+.bubble pre code {
+    background-color: transparent;
+    padding: 0;
+}
+
+.bubble strong {
+    font-weight: 700;
+    color: var(--color-text-main);
+}

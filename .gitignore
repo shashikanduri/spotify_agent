@@ -6,6 +6,8 @@ backend/instance
 /.pnp
 .pnp.js
 
+.env
+env
 
 .vscode/*
 .vscode/

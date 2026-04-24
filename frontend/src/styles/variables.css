@@ -1,0 +1,43 @@
+:root {
+  /* Colors */
+  --color-primary: #1DB954;
+  --color-primary-hover: #1ed760;
+  --color-background: #121212;
+  --color-surface: #181818;
+  --color-surface-hover: #282828;
+  --color-text-main: #FFFFFF;
+  --color-text-secondary: #B3B3B3;
+  --color-error: #e91429;
+  
+  /* Gradients */
+  --gradient-base: linear-gradient(180deg, rgba(30,30,30,1) 0%, rgba(18,18,18,1) 100%);
+  --gradient-glow: radial-gradient(circle at 50% -20%, rgba(29, 185, 84, 0.15), transparent 50%);
+
+  /* Typography */
+  --font-family: 'Circular Std', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.5rem;
+  --font-size-xl: 2rem;
+  --font-size-xxl: 3rem;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Borders & Radius */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-pill: 500px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.3s ease;
+}

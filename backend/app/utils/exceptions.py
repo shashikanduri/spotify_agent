@@ -14,7 +14,7 @@ class APIError(Exception):
         self.exception = exception
         self.error_details = error
         self.error_description = None
-        self.traceback = str(traceback)
+        self.traceback = traceback
         self.type = self.exception.__class__.__name__
         self.status_code = 500
         self.message = "Something went wrong, please contact admin."

@@ -1,14 +1,11 @@
 import React from "react";
-
+import styles from "./Footer.module.css";
 
 const Footer = () => {
   return (
-    <div className="main-container text-white">
-      <div className="content-container py-[5px] px-[10px] sm:px-[50px] md:px-[200px] flex-col">
-        <div className="pt-4 w-full flex flex-col lg:flex-row justify-between gap-16 mb-10">
-        </div>
-      </div>
-    </div>
+    <footer className={styles.footer}>
+      <p>&copy; {new Date().getFullYear()} Spotify Agent. All rights reserved.</p>
+    </footer>
   );
 };
 
